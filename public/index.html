@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>小红书洗稿工具</title>
+    <link rel="stylesheet" href="/styles.css?v=3" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">XHS AI</p>
+          <h1>小红书洗稿工具</h1>
+        </div>
+        <div class="status-pill" id="runtimeStatus">就绪</div>
+      </header>
+
+      <section class="workspace">
+        <form class="input-panel" id="extractForm">
+          <label for="shareInput">小红书分享内容</label>
+          <textarea
+            id="shareInput"
+            name="shareInput"
+            rows="5"
+            placeholder="迪卡侬26年春招二批开启！快投！！🔥 二批补录都是急... http://xhslink.com/o/6ejDRi15pY9 先复制内容，然后去【小红书】一键查看笔记。"
+          ></textarea>
+          <div class="form-actions">
+            <button class="primary-btn" type="submit" id="extractBtn">
+              <span>解析博文</span>
+            </button>
+            <button class="ghost-btn" type="button" id="clearBtn">清空</button>
+          </div>
+          <div class="parsed-url" id="parsedUrl" hidden></div>
+        </form>
+
+        <aside class="progress-panel" aria-live="polite">
+          <div class="progress-head">
+            <span>生成进度</span>
+            <strong id="progressNumber">0%</strong>
+          </div>
+          <div class="progress-track">
+            <div class="progress-bar" id="progressBar"></div>
+          </div>
+          <ol class="steps" id="steps">
+            <li data-step="extract">等待解析</li>
+            <li data-step="text">等待文字生成</li>
+            <li data-step="image">等待图片生成</li>
+            <li data-step="done">等待完成</li>
+          </ol>
+        </aside>
+      </section>
+
+      <section class="result-grid" id="resultGrid" hidden>
+        <article class="result-panel">
+          <div class="panel-head">
+            <h2>原博文</h2>
+            <button class="ghost-btn compact" type="button" id="rewriteBtn">洗稿</button>
+          </div>
+          <dl class="note-meta" id="noteMeta" hidden></dl>
+          <textarea class="content-box" id="originalText" readonly></textarea>
+          <div class="image-grid" id="originalImages"></div>
+        </article>
+
+        <article class="result-panel">
+          <div class="panel-head">
+            <h2>洗稿结果</h2>
+            <button class="ghost-btn compact" type="button" id="copyBtn" disabled>复制文字</button>
+          </div>
+          <textarea class="content-box" id="rewrittenText" readonly placeholder="生成后的文字会显示在这里"></textarea>
+          <div class="image-grid" id="rewrittenImages"></div>
+        </article>
+      </section>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+    <script src="/app.js?v=4"></script>
+  </body>
+</html>
